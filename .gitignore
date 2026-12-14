@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env*.local
+.env*
+!.env.example
+.DS_Store
+*.log
+.dhanvera-local-db.json
+.pranagrid-consultations.json
+public/demo-uploads/
+public/client-vault/
+.wa-ops-db.json
+public/wa-ops-uploads/
+.vercel

@@ -1,0 +1,30 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.role == 'admin';
+    }
+
+    function isOwner(ownerId) {
+      return isSignedIn() && request.auth.uid == ownerId;
+    }
+
+    // Uploaded business assets: users/{uid}/businesses/{businessId}/{assetType}/{fileName}
+    match /users/{uid}/businesses/{businessId}/{allPaths=**} {
+      allow read: if true; // Public read so generated business sites can render images/catalogue PDF
+      allow write: if isAdmin() || (
+        isOwner(uid)
+        && (
+          (request.resource.contentType.matches('image/.*') && request.resource.size <= 5 * 1024 * 1024)
+          || (request.resource.contentType == 'application/pdf' && request.resource.size <= 15 * 1024 * 1024)
+        )
+      );
+      allow delete: if isAdmin() || isOwner(uid);
+    }
+  }
+}

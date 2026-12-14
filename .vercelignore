@@ -1,0 +1,9 @@
+.next
+node_modules
+.git
+.env.local
+.dhanvera-local-db.json
+.pranagrid-consultations.json
+public/client-vault
+public/demo-uploads
+*.log

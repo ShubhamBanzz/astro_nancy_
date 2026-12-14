@@ -1,0 +1,113 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.role == 'admin';
+    }
+
+    function isOwner(ownerId) {
+      return isSignedIn() && request.auth.uid == ownerId;
+    }
+
+    // 1. users: owners can read/create/update their own profile, but never set or change `role` to admin
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid)
+        && (!('role' in request.resource.data) || request.resource.data.role == 'owner');
+      allow update: if isAdmin() || (
+        isOwner(uid)
+        && request.resource.data.role == resource.data.role
+      );
+      allow delete: if isAdmin();
+    }
+
+    // 2. businesses: owner can read/write only their own business
+    match /businesses/{businessId} {
+      allow read: if isAdmin() || isOwner(resource.data.ownerId);
+      allow create: if isSignedIn()
+        && request.resource.data.ownerId == request.auth.uid;
+      allow update: if isAdmin() || (
+        isOwner(resource.data.ownerId)
+        && request.resource.data.ownerId == resource.data.ownerId
+      );
+      allow delete: if isAdmin() || isOwner(resource.data.ownerId);
+    }
+
+    // 3. surveys: owner can read/write only their own survey
+    match /surveys/{surveyId} {
+      allow read: if isAdmin() || isOwner(resource.data.ownerId);
+      allow create: if isSignedIn()
+        && request.resource.data.ownerId == request.auth.uid;
+      allow update: if isAdmin() || (
+        isOwner(resource.data.ownerId)
+        && request.resource.data.ownerId == resource.data.ownerId
+      );
+      allow delete: if isAdmin() || isOwner(resource.data.ownerId);
+    }
+
+    // 4. sites: owner can read/create/update own site metadata;
+    //    payment/domain/live status transitions and adminApproved are server/admin controlled.
+    match /sites/{siteId} {
+      allow read: if isAdmin() || isOwner(resource.data.ownerId);
+      allow create: if isSignedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.status == 'draft'
+        && (!('adminApproved' in request.resource.data) || request.resource.data.adminApproved == false);
+      allow update: if isAdmin() || (
+        isOwner(resource.data.ownerId)
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.adminApproved == resource.data.adminApproved
+        && (
+          request.resource.data.status == resource.data.status
+          || (resource.data.status in ['draft', 'preview'] && request.resource.data.status in ['draft', 'preview', 'approved'])
+        )
+      );
+      allow delete: if isAdmin();
+    }
+
+    // 5. siteBriefs (versioned): owner can read own briefs; writes are server-side (Admin SDK)
+    match /siteBriefs/{briefId} {
+      allow read: if isAdmin() || isOwner(resource.data.ownerId);
+      allow write: if isAdmin();
+    }
+
+    // 6. orders: owner can read own orders; writes are server-side only (payment signature verified)
+    match /orders/{orderId} {
+      allow read: if isAdmin() || isOwner(resource.data.ownerId);
+      allow write: if isAdmin();
+    }
+
+    // 7. domains: owner can read own domains; writes are server-side only (post-payment)
+    match /domains/{domainId} {
+      allow read: if isAdmin() || isOwner(resource.data.ownerId);
+      allow write: if isAdmin();
+    }
+
+    // 8. enquiries: visitors can submit enquiry for a site; only site owner or admin can read/manage
+    match /enquiries/{enquiryId} {
+      allow read, update, delete: if isAdmin() || isOwner(resource.data.ownerId);
+      allow create: if request.resource.data.keys().hasAll(['siteId', 'ownerId', 'name', 'phone', 'message'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 7
+        && request.resource.data.phone.size() <= 25
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 1
+        && request.resource.data.message.size() <= 2000;
+    }
+
+    // 9. jobs: owner can read pipeline job statuses for their site; writes are server-side only
+    match /jobs/{jobId} {
+      allow read: if isAdmin() || isOwner(resource.data.ownerId);
+      allow write: if isAdmin();
+    }
+  }
+}
