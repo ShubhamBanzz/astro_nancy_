@@ -45,10 +45,10 @@ both ways.
 1. Open https://business.google.com and create a profile named
    **Dr. Nancy Bansal** (category: *Astrologer*; add *Vastu consultant* as a
    secondary category if offered).
-2. Online-only practice: choose "I deliver goods and services to my customers",
-   hide the street address and set a **service area** (for example the cities
-   where corporate clients are, or all of India).
-   With a physical office: enter the exact address.
+2. Nancy works online from Delhi and takes clients from all over India, so
+   choose "I deliver goods and services to my customers", **do not show a
+   street address**, and set the service area to **India**. Google still asks
+   for a Delhi address privately for verification; it is not shown publicly.
 3. Add the WhatsApp/phone number, the website link, hours, services
    (Kundali reading, Vedic astrology, Vastu, life-skills coaching), a real
    photo of Dr. Nancy and a short description.

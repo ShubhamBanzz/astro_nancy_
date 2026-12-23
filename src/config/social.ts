@@ -55,8 +55,9 @@ export const BUSINESS_LISTING = {
   siteUrl: (process.env.NEXT_PUBLIC_APP_URL?.trim() || "").replace(/\/+$/, ""),
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "",
   streetAddress: process.env.NEXT_PUBLIC_BUSINESS_STREET?.trim() || "",
-  locality: process.env.NEXT_PUBLIC_BUSINESS_CITY?.trim() || "",
-  region: process.env.NEXT_PUBLIC_BUSINESS_STATE?.trim() || "",
+  // Nancy works from Delhi and serves clients across India (confirmed 2026-12-23).
+  locality: process.env.NEXT_PUBLIC_BUSINESS_CITY?.trim() || "Delhi",
+  region: process.env.NEXT_PUBLIC_BUSINESS_STATE?.trim() || "Delhi",
   postalCode: process.env.NEXT_PUBLIC_BUSINESS_PINCODE?.trim() || "",
   country: process.env.NEXT_PUBLIC_BUSINESS_COUNTRY?.trim() || "IN",
   googleMapsUrl: cleanUrl(process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL),

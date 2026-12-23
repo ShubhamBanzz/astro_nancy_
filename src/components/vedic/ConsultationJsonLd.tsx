@@ -31,9 +31,15 @@ export function ConsultationJsonLd() {
       "@type": "Person",
       name: CONSULTATION_BRAND.expertName,
       jobTitle: "Vedic Astrologer & Vastu Consultant",
+      hasCredential: {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "Doctorate",
+        about: "Astrology",
+      },
       ...(sameAs.length ? { sameAs } : {}),
     },
-    areaServed: [{ "@type": "Country", name: "India" }, "Worldwide (online)"],
+    // Online practice from Delhi, open to clients anywhere in India.
+    areaServed: { "@type": "Country", name: "India" },
     serviceType: ["Kundali reading", "Vedic astrology consultation", "Vastu consultation", "Life-skills coaching"],
     priceRange: "₹₹",
     ...(siteUrl ? { url: siteUrl, image: `${siteUrl}/images/vedic/dr-nancy-real.png` } : {}),
