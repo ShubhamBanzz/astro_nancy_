@@ -32,6 +32,8 @@ function cleanUrl(value: string | undefined): string {
  * An env var in Vercel always wins, so a link can be changed without a code change.
  */
 const DEFAULT_PROFILE_URLS: Partial<Record<SocialPlatform, string>> = {
+  instagram: "https://www.instagram.com/nancycosmicguide",
+  youtube: "https://www.youtube.com/@dr.nancycosmicguide",
   linkedin: "https://www.linkedin.com/in/nancy-bansal-9839211b1",
 };
 
