@@ -3,7 +3,7 @@ export const CONSULTATION_BRAND = {
   tagline: "Kundali · Vedic Astrology · Vastu & Modern Life Skills",
   expertName: "Dr. Nancy Bansal",
   expertCredentials: "Kundali, Vedic Astrology & Vastu Expert · Modern Life-Skills Mentor",
-  city: "Bengaluru & Remote Worldwide",
+  city: "Delhi · Consultations across India",
   whatsappNumber:
     process.env.NEXT_PUBLIC_CONSULTATION_WHATSAPP?.replace(/\D/g, "") || "919876543210",
   whatsappCommunityUrl:
