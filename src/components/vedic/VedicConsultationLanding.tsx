@@ -29,6 +29,7 @@ import {
   type ConsultationPreFill,
 } from "./ConsultationIntakeForm";
 import { VedicBeliefVideo } from "./VedicBeliefVideo";
+import { SocialLinks } from "./SocialLinks";
 
 const MARQUEE_ITEMS = [
   "Kundali Timing × Modern Career Strategy",
@@ -683,6 +684,15 @@ export function VedicConsultationLanding() {
             <p className="mt-1 text-xs text-stone-500">
               Vedic Astrology · Zero-Demolition Vastu · Modern Life-Skill Coaching · {CONSULTATION_BRAND.city}
             </p>
+            {CONSULTATION_BRAND.email && (
+              <a
+                href={`mailto:${CONSULTATION_BRAND.email}`}
+                className="mt-1 block text-xs text-stone-500 hover:text-stone-800"
+              >
+                {CONSULTATION_BRAND.email}
+              </a>
+            )}
+            <SocialLinks className="mt-3" />
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-stone-600">

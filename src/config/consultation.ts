@@ -5,17 +5,22 @@ export const CONSULTATION_BRAND = {
   expertCredentials: "Kundali, Vedic Astrology & Vastu Expert · Modern Life-Skills Mentor",
   city: "Bengaluru & Remote Worldwide",
   whatsappNumber:
-    process.env.NEXT_PUBLIC_CONSULTATION_WHATSAPP?.replace(/\D/g, "") || "919876543210",
+    // Set NEXT_PUBLIC_CONSULTATION_WHATSAPP in Vercel (country code + number, e.g. 91XXXXXXXXXX).
+    // No placeholder fallback: a dummy number would send real clients to a stranger.
+    process.env.NEXT_PUBLIC_CONSULTATION_WHATSAPP?.replace(/\D/g, "") || "",
   whatsappCommunityUrl:
     process.env.NEXT_PUBLIC_WHATSAPP_COMMUNITY_URL?.trim() || "",
   googleFormUrl:
     process.env.NEXT_PUBLIC_GOOGLE_FORM_URL?.trim() || "",
-  email: "clarity@pranagrid.in",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "",
 };
 
 export function buildWhatsappUrl(message: string): string {
-  const num = CONSULTATION_BRAND.whatsappNumber || "919876543210";
-  return `https://wa.me/${num}?text=${encodeURIComponent(message)}`;
+  const num = CONSULTATION_BRAND.whatsappNumber;
+  // Without a number, wa.me opens WhatsApp with the message and lets the visitor pick a chat.
+  return num
+    ? `https://wa.me/${num}?text=${encodeURIComponent(message)}`
+    : `https://wa.me/?text=${encodeURIComponent(message)}`;
 }
 
 export function buildWhatsappCircleUrl(trackLabel?: string): string {
