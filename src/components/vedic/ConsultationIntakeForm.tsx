@@ -360,7 +360,7 @@ export function ConsultationIntakeForm({
             type="text"
             value={city}
             onChange={(e) => setCity(e.target.value)}
-            placeholder="Bengaluru / Mumbai / Remote"
+            placeholder="Delhi / Mumbai / Pune"
             className="mt-1.5 w-full rounded-xl border border-stone-200 bg-stone-50/60 px-3.5 py-2.5 text-sm text-stone-900 outline-none transition focus:border-amber-600 focus:bg-white"
           />
         </div>
