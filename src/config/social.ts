@@ -27,6 +27,14 @@ function cleanUrl(value: string | undefined): string {
   return /^https:\/\/[^\s]+$/i.test(trimmed) ? trimmed : "";
 }
 
+/**
+ * Confirmed profile links, used when the matching env var is not set.
+ * An env var in Vercel always wins, so a link can be changed without a code change.
+ */
+const DEFAULT_PROFILE_URLS: Partial<Record<SocialPlatform, string>> = {
+  linkedin: "https://www.linkedin.com/in/nancy-bansal-9839211b1",
+};
+
 const RAW_PROFILES: Array<{ platform: SocialPlatform; label: string; url: string | undefined }> = [
   { platform: "instagram", label: "Instagram", url: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM },
   { platform: "youtube", label: "YouTube", url: process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE },
@@ -39,7 +47,7 @@ const RAW_PROFILES: Array<{ platform: SocialPlatform; label: string; url: string
 export const SOCIAL_PROFILES: SocialProfile[] = RAW_PROFILES.map((p) => ({
   platform: p.platform,
   label: p.label,
-  url: cleanUrl(p.url),
+  url: cleanUrl(p.url) || DEFAULT_PROFILE_URLS[p.platform] || "",
 })).filter((p) => p.url.length > 0);
 
 /** Business details used for Google (JSON-LD) and the footer. */
